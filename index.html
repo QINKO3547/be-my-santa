@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Santa | Santa Hat for Your PFP</title>
+<meta name="description" content="Be My Santa: search any X handle and get a Santa hat on the profile picture in seconds.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+<div id="flyby" aria-hidden="true"><img src="assets/santa-sleigh.png" alt=""><div class="trail"></div></div>
+
+<header class="topbar">
+  <div class="logo">Be My Santa</div>
+  <button id="musicBtn" type="button" aria-pressed="false">Music: Off</button>
+</header>
+
+<main>
+  <h1>Be My Santa</h1>
+  <p class="tagline">Put a Santa hat on any X profile picture in seconds.</p>
+
+  <form id="searchForm" autocomplete="off">
+    <div class="search-wrap">
+      <svg class="snow-ridge" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 L0,26 Q40,10 90,20 Q130,4 190,16 Q250,2 310,14 Q370,4 430,18 Q490,6 540,18 Q580,10 600,22 L600,40 Z" fill="#ffffff"/>
+        <path d="M0,40 L0,32 Q60,22 140,28 Q240,18 340,26 Q460,18 600,30 L600,40 Z" fill="#eaf6ff" opacity="0.85"/>
+        <circle cx="120" cy="14" r="2.2" fill="#ffffff"/>
+        <circle cx="300" cy="9" r="1.8" fill="#ffffff"/>
+        <circle cx="470" cy="13" r="2.2" fill="#ffffff"/>
+        <circle cx="540" cy="20" r="1.5" fill="#ffffff"/>
+      </svg>
+      <input id="handleInput" type="text" placeholder="Enter an X handle, like CircleVang" aria-label="X handle">
+      <button type="submit" id="goBtn">Santa it</button>
+    </div>
+  </form>
+
+  <div class="examples">
+    <span>Try:</span>
+    <button type="button" class="chip" data-handle="CircleVang">@CircleVang</button>
+    <button type="button" class="chip" data-handle="elonmusk">@elonmusk</button>
+    <button type="button" class="chip" data-handle="BarackObama">@BarackObama</button>
+  </div>
+
+  <p id="status" role="status"></p>
+
+  <section id="stage" class="hidden">
+    <div id="frame">
+      <img id="pfpImg" alt="Profile picture">
+      <img id="hatImg" src="assets/hat-droop-right.png" alt="Santa hat" draggable="false">
+    </div>
+    <div class="controls">
+      <label>Hat size <input id="sizeSlider" type="range" min="45" max="115" value="80"></label>
+      <label>Hat tilt <input id="tiltSlider" type="range" min="-30" max="30" value="0"></label>
+      <button type="button" id="styleBtn">Change hat style</button>
+      <button type="button" id="downloadBtn">Download PNG</button>
+    </div>
+    <p class="hint">Drag the hat to place it exactly where you want it.</p>
+  </section>
+
+  <section class="how">
+    <div class="step"><strong>1</strong><p>Type an X handle</p></div>
+    <div class="step"><strong>2</strong><p>We fetch the profile picture and fit the hat</p></div>
+    <div class="step"><strong>3</strong><p>Download and post your Santa PFP</p></div>
+  </section>
+</main>
+
+<div class="snowman" aria-hidden="true">
+  <svg viewBox="0 0 120 140" width="92" height="108">
+    <circle cx="60" cy="112" r="26" fill="#ffffff" stroke="#cfe6f5"/>
+    <circle cx="60" cy="72" r="19" fill="#ffffff" stroke="#cfe6f5"/>
+    <circle cx="60" cy="42" r="14" fill="#ffffff" stroke="#cfe6f5"/>
+    <circle cx="55" cy="39" r="2" fill="#234"/><circle cx="65" cy="39" r="2" fill="#234"/>
+    <path d="M60,44 L74,47 L60,50 Z" fill="#f28c28"/>
+    <rect x="44" y="24" width="32" height="6" rx="3" fill="#d92323"/>
+    <rect x="50" y="8" width="20" height="18" rx="3" fill="#d92323"/>
+    <path class="scarf" d="M46,54 Q60,62 74,54 L74,62 Q60,70 46,62 Z" fill="#2e9e5b"/>
+    <path d="M70,60 q10,8 6,20" stroke="#2e9e5b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M41,70 L22,60 M79,70 L98,58" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div class="gust"></div>
+</div>
+
+<a class="credit" href="https://x.com/CircleVang" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L1.6 2H8l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z" fill="#0f2a43"/></svg>
+  <span class="credit-text"><small>Creator</small><strong>ELO'S KAT</strong></span>
+</a>
+
+<script src="app.js"></script>
+</body>
+</html>
