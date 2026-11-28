@@ -1,6 +1,6 @@
 # Be My Santa
 
-Live site: https://be-my-santa.vercel.app
+Live site: https://be-my-santa-hazel.vercel.app
 
 Put a Santa hat on any X (Twitter) profile picture in seconds.
 
